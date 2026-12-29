@@ -1,10 +1,20 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 import ClickableImage, { PageLightboxManager } from '@/components/ClickableImage';
 import Link from 'next/link';
 import ContentCard from '@/components/ContentCard';
+
+const photos = [
+  { src: '/images/MelonDiningCarSmall.jpg', caption: 'Melon in the AutoTrain Dining Car' },
+  { src: '/images/KW-KeyLargo.jpg', caption: 'Ken and Melon with the A in Key Largo' },
+  { src: '/images/Pigeon Key.jpg', caption: 'Melon on the old railroad bridge to Pigeon Key' },
+  { src: '/images/MGAsOnthebridge.jpg', caption: 'The Caravan to Pigeon Key' },
+  { src: '/images/Waiting for the Parade to begin.jpg', caption: 'Waiting for the parade to begin' },
+  { src: '/images/KW-ConchAirForce.jpg', caption: 'The Conch Republic Air Force joins the line-up' },
+  { src: '/images/KW-MardiGras.jpg', caption: 'Melon, dressed for the parade down Duval Street' },
+  { src: '/images/KW-Butterfly.jpg', caption: 'The Key West Air Force' },
+];
 
 export default function KeyWestPage() {
   return (
@@ -55,53 +65,19 @@ export default function KeyWestPage() {
         </ContentCard>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <div className="relative aspect-[4/3]">
-              <ClickableImage
-                src="/images/MelonDiningCarSmall.jpg"
-                alt="Melon in the AutoTrain Dining Car"
-                fill
-                className="object-cover rounded-lg shadow-lg"
-              />
+          {photos.map((photo) => (
+            <div key={photo.src} className="space-y-2">
+              <div className="relative aspect-[4/3]">
+                <ClickableImage
+                  src={photo.src}
+                  alt={photo.caption}
+                  fill
+                  className="object-cover rounded-lg shadow-lg"
+                />
+              </div>
+              <p className="text-center text-sm font-bold">{photo.caption}</p>
             </div>
-            <p className="text-center text-sm font-bold">Melon in the AutoTrain Dining Car</p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="relative aspect-[4/3]">
-              <ClickableImage
-                src="/images/Pigeon Key.jpg"
-                alt="Melon on the old railroad bridge to Pigeon Key"
-                fill
-                className="object-cover rounded-lg shadow-lg"
-              />
-            </div>
-            <p className="text-center text-sm font-bold">Melon on the old railroad bridge to Pigeon Key</p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="relative aspect-[4/3]">
-              <ClickableImage
-                src="/images/MGAsOnthebridge.jpg"
-                alt="The Caravan to Pigeon Key"
-                fill
-                className="object-cover rounded-lg shadow-lg"
-              />
-            </div>
-            <p className="text-center text-sm font-bold">The Caravan to Pigeon Key</p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="relative aspect-[4/3]">
-              <ClickableImage
-                src="/images/Waiting for the Parade to begin.jpg"
-                alt="Waiting for the parade to begin"
-                fill
-                className="object-cover rounded-lg shadow-lg"
-              />
-            </div>
-            <p className="text-center text-sm font-bold">Waiting for the parade to begin</p>
-          </div>
+          ))}
         </div>
       </motion.div>
       </div>
