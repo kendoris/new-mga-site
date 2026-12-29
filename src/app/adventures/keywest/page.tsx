@@ -13,7 +13,7 @@ const photos = [
   { src: '/images/Waiting for the Parade to begin.jpg', caption: 'Waiting for the parade to begin' },
   { src: '/images/KW-ConchAirForce.jpg', caption: 'The Conch Republic Air Force joins the line-up' },
   { src: '/images/KW-MardiGras.jpg', caption: 'Melon, dressed for the parade down Duval Street' },
-  { src: '/images/KW-Butterfly.jpg', caption: 'Members of the Conch Republic Air Force' },
+  { src: '/images/KW-Butterfly.jpg', caption: 'Ken trades stories with Fred Skomp and Tim Coyne' },
 ];
 
 export default function KeyWestPage() {
